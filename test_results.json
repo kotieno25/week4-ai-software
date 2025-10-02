@@ -1,0 +1,97 @@
+{
+  "total_tests": 10,
+  "passed": 7,
+  "failed": 3,
+  "test_details": [
+    {
+      "test_name": "Valid Login",
+      "username": "admin",
+      "password": "password123",
+      "expected": "success",
+      "actual": "Login successful! Welcome, admin",
+      "status": "PASSED",
+      "execution_time": 0.3582582473754883
+    },
+    {
+      "test_name": "Invalid Username",
+      "username": "wronguser",
+      "password": "password123",
+      "expected": "failure",
+      "actual": "Invalid username or password. Please try again.",
+      "status": "PASSED",
+      "execution_time": 0.2122056484222412
+    },
+    {
+      "test_name": "Invalid Password",
+      "username": "admin",
+      "password": "wrongpass",
+      "expected": "failure",
+      "actual": "Invalid username or password. Please try again.",
+      "status": "PASSED",
+      "execution_time": 0.20749640464782715
+    },
+    {
+      "test_name": "Empty Username",
+      "username": "",
+      "password": "password123",
+      "expected": "failure",
+      "actual": "",
+      "status": "FAILED",
+      "execution_time": 0.2173607349395752
+    },
+    {
+      "test_name": "Empty Password",
+      "username": "admin",
+      "password": "",
+      "expected": "failure",
+      "actual": "",
+      "status": "FAILED",
+      "execution_time": 0.23373007774353027
+    },
+    {
+      "test_name": "Both Empty",
+      "username": "",
+      "password": "",
+      "expected": "failure",
+      "actual": "",
+      "status": "FAILED",
+      "execution_time": 0.207749605178833
+    },
+    {
+      "test_name": "SQL Injection Attempt",
+      "username": "admin'; DROP TABLE users; --",
+      "password": "password123",
+      "expected": "failure",
+      "actual": "Invalid username or password. Please try again.",
+      "status": "PASSED",
+      "execution_time": 0.22385454177856445
+    },
+    {
+      "test_name": "XSS Attempt",
+      "username": "<script>alert('xss')</script>",
+      "password": "password123",
+      "expected": "failure",
+      "actual": "Invalid username or password. Please try again.",
+      "status": "PASSED",
+      "execution_time": 0.22613787651062012
+    },
+    {
+      "test_name": "Long Username",
+      "username": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "password": "password123",
+      "expected": "failure",
+      "actual": "Invalid username or password. Please try again.",
+      "status": "PASSED",
+      "execution_time": 0.674534797668457
+    },
+    {
+      "test_name": "Special Characters",
+      "username": "!@#$%^&*()",
+      "password": "!@#$%^&*()",
+      "expected": "failure",
+      "actual": "Invalid username or password. Please try again.",
+      "status": "PASSED",
+      "execution_time": 0.209000825881958
+    }
+  ]
+}
